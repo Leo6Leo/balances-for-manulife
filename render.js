@@ -125,13 +125,13 @@ var MLB = globalThis.MLB || (globalThis.MLB = {});
       const d = i.end.replace(/-/g, "");
       const left = i.unit === "visits" ? `${i.remaining} visit(s)` : money(i.remaining);
       return [
-        "BEGIN:VEVENT", `UID:mlb-${d}-${n}@manulife-balances`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`,
+        "BEGIN:VEVENT", `UID:mlb-${d}-${n}@balances-for-manulife`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`,
         `SUMMARY:Manulife: ${i.category} – ${i.name} expires (${left} left)`.replace(/[,;]/g, "\\$&"),
         "BEGIN:VALARM", "TRIGGER:-P14D", "ACTION:DISPLAY", "DESCRIPTION:Benefit balance expiring in 2 weeks", "END:VALARM",
         "END:VEVENT",
       ].join("\r\n");
     });
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Manulife Balances//EN", ...ev, "END:VCALENDAR"].join("\r\n");
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Balances for Manulife//EN", ...ev, "END:VCALENDAR"].join("\r\n");
   }
 
   function download(name, text, type) {

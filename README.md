@@ -1,4 +1,4 @@
-# Manulife Balances
+# Balances for Manulife
 
 A small Chrome extension that shows all your Manulife group benefits — **coverage, remaining balances and when each one expires** — in one clean panel, so you never lose unused benefits at the end of the year.
 
@@ -40,7 +40,7 @@ A small Chrome extension that shows all your Manulife group benefits — **cover
 ## Setup (2 minutes)
 
 1. **Download** this repo: click the green **Code** button → **Download ZIP**, then unzip it.
-   (Or: `git clone https://github.com/Leo6Leo/manulife-balances.git`)
+   (Or: `git clone https://github.com/Leo6Leo/balances-for-manulife.git`)
 2. Open **`chrome://extensions`** in Chrome.
 3. Turn on **Developer mode** (top-right switch).
 4. Click **Load unpacked** and select the unzipped folder (the one containing `manifest.json`).

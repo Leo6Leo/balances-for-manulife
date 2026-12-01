@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Manulife Balances",
+  "name": "Balances for Manulife",
   "version": "1.0.0",
   "description": "Shows your Manulife group benefits coverage, remaining balances and when they expire, in one clear view.",
   "permissions": ["storage"],
   "action": {
-    "default_title": "Manulife Balances",
+    "default_title": "Balances for Manulife",
     "default_popup": "popup.html"
   },
   "content_scripts": [
