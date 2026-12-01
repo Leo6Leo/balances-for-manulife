@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Manulife Balances",
+  "version": "1.0.0",
+  "description": "Shows your Manulife group benefits coverage, remaining balances and when they expire, in one clear view.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Manulife Balances",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://portal.manulife.ca/gb/member-portal/*"],
+      "js": ["parser.js", "render.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
