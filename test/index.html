@@ -1,8 +1,29 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Manulife Balances – test</title>
-<style>body{margin:0;background:#eef1f3;font-family:sans-serif} .page{padding:40px;color:#555}</style></head>
+<style>body{margin:0;background:#eef1f3;font-family:sans-serif;min-height:100vh} .page{padding:40px;color:#555}
+@media (prefers-color-scheme: dark){body{background:#1c1c1e}.page{color:#aaa}}</style></head>
 <body><div class="page">Test page with made-up data. Click "My Balances" in the bottom-right corner.</div>
 <script src="fixture.js"></script>
 <script>window.chrome={runtime:{onMessage:{addListener(){}}}};</script>
+<script>
+  // Screenshot mode: report "reduce motion" so numbers and bars render at their final values.
+  if (new URLSearchParams(location.search).get("shot")) {
+    const mm = window.matchMedia.bind(window);
+    window.matchMedia = (q) => /reduced-motion/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : mm(q);
+  }
+</script>
 <script src="../parser.js"></script><script src="../render.js"></script><script src="../content.js"></script>
+<script>
+  // Screenshot mode for the README: ?shot=panel | sort | health | button
+  const shot = new URLSearchParams(location.search).get("shot");
+  if (shot) {
+    document.querySelector(".page").remove();
+    const R = document.getElementById("mlb-host").shadowRoot;
+    // Render the settled state: no transitions/animations (headless capture would catch them mid-way).
+    R.appendChild(Object.assign(document.createElement("style"), { textContent: "*,*::before,*::after{transition:none!important;animation:none!important}" }));
+    if (shot !== "button") R.querySelector(".fab").click();
+    if (shot === "sort") setTimeout(() => R.querySelector(".dd-btn").click(), 900);
+    if (shot === "health") setTimeout(() => R.querySelector('[data-cats] [data-v="Health"]').click(), 900);
+  }
+</script>
 </body></html>

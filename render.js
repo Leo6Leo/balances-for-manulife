@@ -189,6 +189,7 @@ var MLB = globalThis.MLB || (globalThis.MLB = {});
                 color:var(--text2); cursor:pointer; border-radius:7px; transition:color .25s; white-space:nowrap; }
   .seg button.on { color:var(--text); }
   .seg .n { color:var(--text3); font-weight:500; margin-left:3px; font-size:11px; }
+  .seg button.on .n { color:var(--text2); } /* stays readable on the selected thumb in dark mode */
 
   /* Toolbar: pill dropdown for sort + toggle chip, like job-hunter's filter bar */
   .toolbar { position:relative; z-index:5; display:flex; align-items:center; gap:6px; margin:4px 0 12px; }
@@ -346,7 +347,9 @@ var MLB = globalThis.MLB || (globalThis.MLB = {});
     if (from === to || reduceMotion()) { el.textContent = fmt(to); return; }
     const start = performance.now();
     const step = (t) => {
-      const p = Math.min(1, (t - start) / 700);
+      // rAF timestamps can be a little earlier than performance.now(); clamp so the first frame
+      // never computes "negative progress" (which flashed negative numbers).
+      const p = Math.max(0, Math.min(1, (t - start) / 700));
       const e = 1 - Math.pow(1 - p, 4);
       el.textContent = p < 1 ? fmt(Math.round(from + (to - from) * e)) : fmt(to);
       if (p < 1) requestAnimationFrame(step);

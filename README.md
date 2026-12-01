@@ -4,6 +4,14 @@ A small Chrome extension that shows all your Manulife group benefits — **cover
 
 > Unofficial. Not affiliated with, endorsed by, or supported by Manulife.
 
+<p align="center">
+  <img src="docs/screenshots/panel-light.png" alt="Coverage & Balances panel in light mode" width="380">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/panel-dark.png" alt="Coverage & Balances panel in dark mode" width="380">
+</p>
+
+<p align="center"><sub>Screenshots use made-up sample data.</sub></p>
+
 ## Features
 
 - **Everything in one view** — Health, Dental and Vision limits with remaining amount, maximum and a progress bar.
@@ -15,6 +23,19 @@ A small Chrome extension that shows all your Manulife group benefits — **cover
 - **Calendar export** — download an `.ics` file with each expiry date and a 2-week reminder.
 - **CSV export**, light/dark mode, and smooth animations (respects "reduce motion").
 - Works from the toolbar popup too, using the last snapshot when the portal isn't open.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/button.png" alt="My Balances button with a red badge" width="300"><br>
+      <sub>A <b>My Balances</b> button on the portal; the red badge counts benefits expiring soon.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/sort-menu.png" alt="Sort menu" width="300"><br>
+      <sub>Filter by category and sort by expiry, remaining, used or name.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Setup (2 minutes)
 
@@ -66,6 +87,7 @@ render.js       Dashboard UI shared by the panel and popup → MLB.render()
 content.js      Floating button + slide-in panel on the portal
 popup.html/js   Toolbar popup (live data, or last saved snapshot)
 test/           Local test page with made-up sample data
+docs/           README screenshots
 ```
 
 ## Development
@@ -77,6 +99,8 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000/test/> — it loads the extension scripts against made-up sample data.
+
+To recreate the README screenshots, open `test/index.html?shot=panel` (or `sort`, `button`); this opens the panel in its settled state, ready to capture.
 
 ## License
 
